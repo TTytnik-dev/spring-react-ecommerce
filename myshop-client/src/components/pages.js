@@ -1,0 +1,6 @@
+export { default as Home } from './Home';
+export { default as Products } from './Products';
+export { default as Blog } from './Blog';
+export { default as FAQ } from './FAQ';
+export {default as LawInfo} from './LawInfo'
+export {default as Contacts} from './Contacts'
