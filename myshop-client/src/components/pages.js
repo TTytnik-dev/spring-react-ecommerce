@@ -4,3 +4,5 @@ export { default as Blog } from './Blog';
 export { default as FAQ } from './FAQ';
 export {default as LawInfo} from './LawInfo'
 export {default as Contacts} from './Contacts'
+export {default as LoginModal} from './LoginModal';
+export {default as  ResetPasswordModal} from './ResetPasswordModal';
