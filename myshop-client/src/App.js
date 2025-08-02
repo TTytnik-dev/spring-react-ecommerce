@@ -1,6 +1,6 @@
 import React, {useState} from "react";
 import NavBar from "./components/NavBar";
-import {Home, Products, Blog, FAQ, Contacts, LawInfo, LoginModal, ResetPasswordModal} from './components/pages';
+import {Home, Products, Blog, FAQ, Contacts, LawInfo, LoginModal, ResetPasswordModal, RegistrationModal} from './components/pages';
 
 function App() {
     const [view, setView] = useState('home');
@@ -24,6 +24,7 @@ function App() {
                 <LoginModal
                     onClose={handleCloseLogin}
                     onForgotPassword={() => setAuthView("reset")}
+                    onRegister={() => setAuthView("register")}
                 />
             )}
             {view === "profile" && authView === "reset" && (
@@ -32,6 +33,14 @@ function App() {
                     onBackToLogin={() => setAuthView("login")}
                 />
             )}
+            {view === "profile" && authView === "register" && (
+                <RegistrationModal
+                    onClose={handleCloseLogin}
+                    onBackToLogin={() => setAuthView("login")}
+                    />
+            )}
+
+
             {view === "cart" && 'XA'}
         </div>
     );

@@ -1,7 +1,7 @@
 import React from "react";
 import '../styles/LoginModal.css'
 
-function LoginModal({onClose,onForgotPassword}) {
+function LoginModal({onClose,onForgotPassword,onRegister}) {
     const handleOverlayClick = (e) => {
 
         if (e.target === e.currentTarget) {
@@ -27,9 +27,14 @@ function LoginModal({onClose,onForgotPassword}) {
                     <input type="password" required/>
                     <button className="submit-btn" onClick={onClose}>Login</button>
                 </form>
+                <div className="register-message">
+                    <div className="register-separator">
+                        <span>New here?</span>
+                    </div>
+                    <button className="registration-btn" onClick={onRegister}>Create an account</button>
+                </div>
             </div>
         </div>
     );
 }
-
 export default LoginModal;

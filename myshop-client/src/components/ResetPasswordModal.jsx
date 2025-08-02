@@ -20,8 +20,11 @@ function ResetPasswordModal({onClose,onBackToLogin}) {
                 <form name="reset-password-form">
                     <label>Email</label>
                     <input type="email" required/>
-                    <button className="reset-submit-btn" onClick={onClose}>Send</button>
-                    <button className="reset-back-btn" onClick={onBackToLogin}>Back</button>
+
+                    <div className="reset-buttons">
+                        <button className="reset-submit-btn" onClick={onClose}>Send</button>
+                        <button className="reset-back-btn" onClick={onBackToLogin}>Back</button>
+                    </div>
                 </form>
             </div>
         </div>
