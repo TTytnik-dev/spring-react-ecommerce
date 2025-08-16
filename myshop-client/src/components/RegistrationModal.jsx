@@ -1,13 +1,55 @@
 import '../styles/RegistrationModal.css'
-import React from "react";
+import React,{useState} from "react";
 
 
 function RegistrationModal({onClose,onBackToLogin}) {
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [confirmPassword, setConfirmPassword] = useState('');
+    const[phoneNumber, setPhoneNumber] = useState('');
+
     const handleOverlayClick = (e) => {
         if (e.target === e.currentTarget) {
             onClose();
         }
     };
+
+    const handleRegister = async (e) => {
+        e.preventDefault();
+
+        if (password !== confirmPassword) {
+            alert("Passwords do not match");
+            return;
+        }
+
+
+        try {
+            const response = await fetch("http://localhost:8080/api/auth/register", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    email: email,
+                    password: password,
+                    phone: phoneNumber,
+                })
+            });
+
+            if (response.ok) {
+                alert("Registration successful");
+                onClose();
+            } else {
+                alert("Registration failed");
+            }
+        }catch(error) {
+            console.error("Error during registration:", error);
+            alert("Server error");
+        }
+
+
+    };
+
     return (
         <div className="registration-overlay" onClick={handleOverlayClick}>
             <div className="registration-contents">
@@ -15,18 +57,18 @@ function RegistrationModal({onClose,onBackToLogin}) {
                     <button className="close-btn" onClick={onClose} aria-label="Close">✖</button>
                     <h2 className="registration-modal-title">Registration </h2>
                 </div>
-                <form name="registration-password-form">
+                <form name="registration-password-form" onSubmit={handleRegister}>
                     <label>Email:</label>
-                    <input type="email" required/>
+                    <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required/>
 
                     <label>Password:</label>
-                    <input type="password" required/>
+                    <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required/>
 
                     <label>Confirm password:</label>
-                    <input type="password" required/>
+                    <input type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required />
 
                     <label>Phone No:</label>
-                    <input type="tel" required/>
+                    <input type="tel" value={phoneNumber} onChange={(e) => setPhoneNumber(e.target.value)} required/>
 
 
                     <div className="registration-buttons">
