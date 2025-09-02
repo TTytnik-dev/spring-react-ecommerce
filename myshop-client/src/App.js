@@ -1,13 +1,28 @@
-import React, {useState} from "react";
+import React, {useEffect, useState} from "react";
 import NavBar from "./components/NavBar";
-import {Home, Products, Blog, FAQ, Contacts, LawInfo, LoginModal, ResetPasswordModal, RegistrationModal} from './components/pages';
+import {Home, Products, Blog, FAQ, Contacts, LawInfo, LoginModal, ResetPasswordModal, RegistrationModal, ResetPasswordForm} from './components/pages';
+
 
 function App() {
     const [view, setView] = useState('home');
     const [authView, setAuthView] = useState("login");
+
+    const [tokenFromUrl, setTokenFromUrl] = useState(null);
+
+    useEffect(() => {
+        const params = new URLSearchParams(window.location.search);
+        const token = params.get("token");
+        if (token) {
+            setView("profile");
+            setAuthView("resetPassword");
+            setTokenFromUrl(token);
+        }
+    }, []);
+
     const handleCloseLogin = () => {
         setView('home');
         setAuthView("login");
+        setTokenFromUrl(null);
     };
 
     return (
@@ -23,16 +38,25 @@ function App() {
             {view === "profile" && authView === "login" && (
                 <LoginModal
                     onClose={handleCloseLogin}
-                    onForgotPassword={() => setAuthView("reset")}
+                    onForgotPassword={() => setAuthView("resetEmail")}
                     onRegister={() => setAuthView("register")}
                 />
             )}
-            {view === "profile" && authView === "reset" && (
+
+            {view === "profile" && authView === "resetEmail" && (
                 <ResetPasswordModal
                     onClose={handleCloseLogin}
                     onBackToLogin={() => setAuthView("login")}
                 />
             )}
+
+            {view === "profile" && authView === "resetPassword" && tokenFromUrl && (
+                <ResetPasswordForm
+                    token={tokenFromUrl}
+                    onClose={handleCloseLogin}
+                />
+            )}
+
             {view === "profile" && authView === "register" && (
                 <RegistrationModal
                     onClose={handleCloseLogin}

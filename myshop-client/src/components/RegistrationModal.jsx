@@ -1,5 +1,5 @@
 import '../styles/RegistrationModal.css'
-import React,{useState} from "react";
+import React, {useEffect, useState} from "react";
 
 
 function RegistrationModal({onClose,onBackToLogin}) {
@@ -7,6 +7,12 @@ function RegistrationModal({onClose,onBackToLogin}) {
     const [password, setPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
     const[phoneNumber, setPhoneNumber] = useState('');
+
+    useEffect(() => {
+        const onEsc = (e) => e.key === "Escape" && onClose();
+        document.addEventListener("keydown", onEsc);
+        return () => document.removeEventListener("keydown", onEsc);
+    }, [onClose]);
 
     const handleOverlayClick = (e) => {
         if (e.target === e.currentTarget) {

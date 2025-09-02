@@ -2,6 +2,8 @@ package com.myshop.model;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "users")
 
@@ -15,6 +17,16 @@ public class User {
     private String password;
     private String phoneNumber;
 
+    @Column(name = "reset_token")
+    private String resetToken;
+
+    @Column(name = "reset_token_expiry")
+    private LocalDateTime resetTokenExpiry;
+
+    public LocalDateTime getResetTokenExpiry() { return resetTokenExpiry; }
+    public void setResetTokenExpiry(LocalDateTime resetTokenExpiry) { this.resetTokenExpiry = resetTokenExpiry; }
+
+
     public User(){}
 
     public User(String email, String password, String phoneNumber) {
@@ -23,7 +35,11 @@ public class User {
         this.phoneNumber = phoneNumber;
     }
 
-    public String getEmail() {
+    public Long getId() {
+        return id;
+    }
+
+        public String getEmail() {
         return email;
     }
 
@@ -45,5 +61,12 @@ public class User {
 
     public void setPhoneNumber(String phoneNumber) {
         this.phoneNumber = phoneNumber;
+    }
+
+    public String getResetToken() {
+        return resetToken;
+    }
+    public void setResetToken(String resetToken) {
+        this.resetToken = resetToken;
     }
 }

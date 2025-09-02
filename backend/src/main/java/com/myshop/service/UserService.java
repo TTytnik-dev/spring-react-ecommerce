@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.Optional;
 
 @Service
@@ -14,6 +15,9 @@ public class UserService {
 
     @Autowired
     private UserRepository userRepository;
+
+    @Autowired
+    private EmailService emailService;
 
     private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
@@ -40,6 +44,26 @@ public class UserService {
 
         return null;
     }
+
+    public void updateResetToken(User user, String token) {
+        user.setResetToken(token);
+        userRepository.save(user);
+
+        emailService.sendResetEmail(user.getEmail(), token);
+    }
+
+    public boolean resetPassword(String token, String newPassword) {
+        Optional<User> userOpt = userRepository.findByResetToken(token);
+        if (userOpt.isEmpty()) return false;
+
+        User user = userOpt.get();
+        String hashedPassword = encoder.encode(newPassword);
+        user.setPassword(hashedPassword);
+        user.setResetToken(null);
+        userRepository.save(user);
+        return true;
+    }
+
 
     }
 

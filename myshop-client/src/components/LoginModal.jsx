@@ -1,9 +1,15 @@
-import React, {useState} from "react";
+import React, {useEffect, useState} from "react";
 import '../styles/LoginModal.css'
 
 function LoginModal({onClose, onForgotPassword, onRegister}) {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+
+    useEffect(() => {
+        const onEsc = (e) => e.key === "Escape" && onClose();
+        document.addEventListener("keydown", onEsc);
+        return () => document.removeEventListener("keydown", onEsc);
+    }, [onClose]);
 
     const handleOverlayClick = (e) => {
 
