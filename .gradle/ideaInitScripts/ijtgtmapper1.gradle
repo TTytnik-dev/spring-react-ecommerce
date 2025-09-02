@@ -1,0 +1,18 @@
+ext.pathMapper = [:]
+ext.pathMapper.put('C:/uceba/IntelliJ IDEA 2025.1.3/lib/util_rt.jar', '/tmp/tmptzHan0/util_rt.jar')
+ext.pathMapper.put('C:/uceba/IntelliJ IDEA 2025.1.3/lib/external-system-rt.jar', '/tmp/tmptzHan0/external-system-rt.jar')
+ext.pathMapper.put('C:/uceba/IntelliJ IDEA 2025.1.3/plugins/gradle/lib/gradle-tooling-extension-api.jar', '/tmp/tmpJOdjJR/gradle-tooling-extension-api.jar')
+ext.pathMapper.put('C:/uceba/IntelliJ IDEA 2025.1.3/plugins/gradle/lib/gradle-tooling-extension-impl.jar', '/tmp/tmpJOdjJR/gradle-tooling-extension-impl.jar')
+ext.pathMapper.put('C:/uceba/IntelliJ IDEA 2025.1.3/lib/util_rt.jar', '/tmp/tmptzHan0/util_rt.jar')
+ext.pathMapper.put('C:/uceba/IntelliJ IDEA 2025.1.3/lib/external-system-rt.jar', '/tmp/tmptzHan0/external-system-rt.jar')
+ext.pathMapper.put('C:/uceba/IntelliJ IDEA 2025.1.3/plugins/gradle/lib/gradle-tooling-extension-api.jar', '/tmp/tmpJOdjJR/gradle-tooling-extension-api.jar')
+ext.pathMapper.put('C:/uceba/IntelliJ IDEA 2025.1.3/plugins/gradle/lib/gradle-tooling-extension-impl.jar', '/tmp/tmpJOdjJR/gradle-tooling-extension-impl.jar')
+ext.pathMapper.put('C:/uceba/IntelliJ IDEA 2025.1.3/lib/opentelemetry.jar', '/tmp/tmptzHan0/opentelemetry.jar')
+ext.pathMapper.put('C:/uceba/IntelliJ IDEA 2025.1.3/lib/util-8.jar', '/tmp/tmptzHan0/util-8.jar')
+ext.pathMapper.put('C:/uceba/IntelliJ IDEA 2025.1.3/plugins/ktor/lib/ktor-gradle-tooling.jar', '/tmp/tmpi3XsGf/ktor-gradle-tooling.jar')
+ext.pathMapper.put('C:/uceba/IntelliJ IDEA 2025.1.3/plugins/Kotlin/lib/kotlin-gradle-tooling.jar', '/tmp/tmpw64YG6/kotlin-gradle-tooling.jar')
+ext.pathMapper.put('C:/uceba/IntelliJ IDEA 2025.1.3/plugins/compose-ide-plugin/lib/modules/intellij.compose.ide.plugin.gradleTooling.rt.jar', '/tmp/tmpyYRGsg/intellij.compose.ide.plugin.gradleTooling.rt.jar')
+ext.pathMapper.put('C:/uceba/IntelliJ IDEA 2025.1.3/plugins/micronaut/lib/micronaut-gradle-tooling.jar', '/tmp/tmpKJ7wn2/micronaut-gradle-tooling.jar')
+ext.pathMapper.put('C:/uceba/IntelliJ IDEA 2025.1.3/plugins/gradle/lib/gradle-api-8.13.jar', '/tmp/tmpJOdjJR/gradle-api-8.13.jar')
+ext.pathMapper.put("<<target java executable path>>", '/usr/lib/jvm/java-17-openjdk-amd64/bin/java')
+ext.mapPath = { path -> pathMapper.get(path) ?: path }

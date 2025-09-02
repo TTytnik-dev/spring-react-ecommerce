@@ -43,7 +43,7 @@ form[name="registration-password-form"] {
 
 form[name="registration-password-form"] {
     padding: 8px;
-    font-size: 40px;
+    font-size: 20px;
 }
 
 .registration-submit-btn,
@@ -75,4 +75,9 @@ form[name="registration-password-form"] {
     display: flex;
     flex-direction: column;
     gap: 30px;
+}
+
+form[name="registration-password-form"] input {
+    font-size: 20px;
+    padding: 6px 8px;
 }
