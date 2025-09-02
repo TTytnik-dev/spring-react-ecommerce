@@ -28,9 +28,11 @@ function LoginModal({onClose, onForgotPassword, onRegister}) {
             });
 
             if (responce.ok) {
-                const token = await responce.text()
-                localStorage.setItem("token", token);
+                const data = await responce.json();
+                localStorage.setItem("userEmail", data.email);
                 alert('Successfully logged in!');
+                setEmail("");
+                setPassword("");
                 onClose();
             } else {
                 alert('Invalid credentials');
@@ -52,14 +54,19 @@ function LoginModal({onClose, onForgotPassword, onRegister}) {
                 </div>
                 <form onSubmit={handleLogin}>
                     <label>Email Address</label>
-                    <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required/>
+                    <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="off"/>
 
                     <div className="password-label-row">
                         <label>Password</label>
                         <span className="forgot-password" onClick={onForgotPassword}> Forgot password?</span>
                     </div>
-                    <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required/>
-                    <button className="submit-btn" onClick={onClose}>Login</button>
+                    <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="new-password"/>
+                    <button
+                        type="submit"
+                        className="submit-btn"
+                    >
+                        Login
+                    </button>
                 </form>
                 <div className="register-message">
                     <div className="register-separator">

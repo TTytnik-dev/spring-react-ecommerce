@@ -32,12 +32,16 @@ function RegistrationModal({onClose,onBackToLogin}) {
                 body: JSON.stringify({
                     email: email,
                     password: password,
-                    phone: phoneNumber,
+                    phoneNumber: phoneNumber,
                 })
             });
 
             if (response.ok) {
                 alert("Registration successful");
+                setEmail("");
+                setPassword("");
+                setConfirmPassword("");
+                setPhoneNumber("");
                 onClose();
             } else {
                 alert("Registration failed");
@@ -57,23 +61,34 @@ function RegistrationModal({onClose,onBackToLogin}) {
                     <button className="close-btn" onClick={onClose} aria-label="Close">✖</button>
                     <h2 className="registration-modal-title">Registration </h2>
                 </div>
-                <form name="registration-password-form" onSubmit={handleRegister}>
+                <form name="registration-password-form" onSubmit={handleRegister}  autoComplete="off" >
                     <label>Email:</label>
-                    <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required/>
+                    <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required   autoComplete="off" />
 
                     <label>Password:</label>
-                    <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required/>
+                    <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="new-password" />
 
                     <label>Confirm password:</label>
-                    <input type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required />
+                    <input type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required autoComplete="new-password"  />
 
                     <label>Phone No:</label>
-                    <input type="tel" value={phoneNumber} onChange={(e) => setPhoneNumber(e.target.value)} required/>
+                    <input type="tel" value={phoneNumber} onChange={(e) => setPhoneNumber(e.target.value)} required autoComplete="off"/>
 
 
                     <div className="registration-buttons">
-                        <button className="registration-submit-btn" onClick={onClose}>Save</button>
-                        <button className="registration-back-btn" onClick={onBackToLogin}>Back</button>
+                        <button
+                            type="submit"
+                            className="registration-submit-btn"
+                        >
+                            Save
+                        </button>
+                        <button
+                            type="button"
+                            className="registration-back-btn"
+                            onClick={onBackToLogin}
+                        >
+                            Back
+                        </button>
                     </div>
                 </form>
             </div>

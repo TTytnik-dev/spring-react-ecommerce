@@ -8,7 +8,7 @@ import org.springframework.http.ResponseEntity;
 import java.util.HashMap;
 import java.util.Map;
 import com.myshop.model.User;
-
+import org.springframework.http.HttpStatus;
 
 
 @RestController
@@ -21,12 +21,20 @@ public class AuthController {
 
     @PostMapping("/register")
     public ResponseEntity<?> registerUser(@RequestBody UserDto userDto) {
-        userService.register(userDto);
+        User savedUser = userService.register(userDto);
 
-        Map<String, String> response = new HashMap<>();
-        response.put("message", "User registered successfully");
-
-        return ResponseEntity.ok(response);
+        Map<String, Object> response = new HashMap<>();
+        if (savedUser != null) {
+            response.put("status", "ok");
+            response.put("message", "User registered successfully");
+            response.put("email", savedUser.getEmail());
+            response.put("phone", savedUser.getPhoneNumber());
+            return ResponseEntity.ok(response);
+        } else {
+            response.put("status", "error");
+            response.put("message", "User already exists");
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+        }
     }
 
     @PostMapping("/login")

@@ -7,6 +7,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 public class UserService {
 
@@ -15,22 +17,30 @@ public class UserService {
 
     private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
-    public String register(UserDto userDto) {
+    public User register(UserDto userDto) {
+
         if (userRepository.findByEmail(userDto.getEmail()).isPresent()) {
-            return "User already exists";
+            return null;
         }
 
         String hashedPassword = encoder.encode(userDto.getPassword());
         User user = new User(userDto.getEmail(), hashedPassword, userDto.getPhoneNumber());
-        userRepository.save(user);
-        return "Registration successful";
+        return userRepository.save(user);
+        }
+
+    public User login(UserDto userDto) {
+        Optional<User> userOpt = userRepository.findByEmail(userDto.getEmail());
+
+        if (userOpt.isPresent()) {
+            User user = userOpt.get();
+            if (encoder.matches(userDto.getPassword(), user.getPassword())) {
+                return user;
+            }
+        }
+
+        return null;
     }
 
-    public String login(UserDto userDto) {
-        return userRepository.findByEmail(userDto.getEmail())
-                .filter(user -> encoder.matches(userDto.getPassword(), user.getPassword()))
-                .map(user -> "Login successful")
-                .orElse("Invalid credentials");
     }
 
-}
+
