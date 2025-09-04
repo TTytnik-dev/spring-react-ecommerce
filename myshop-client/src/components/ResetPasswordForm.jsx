@@ -22,18 +22,23 @@ function ResetPasswordForm({ token, onClose }) {
 
     return (
         <div className="reset-overlay">
-            <div className="reset-contents">
-                <h2>Reset Password</h2>
-                <form onSubmit={handleReset}>
+            <div className="small-reset-contents">
+                <div className="reset-modal-header">
+                <h2 className="reset-modal-title">Reset Password</h2>
+                </div>
+                <form name="reset-password-form" onSubmit={handleReset}>
+                    <label className="small-reset-label">Enter new password</label>
                     <input
                         type="password"
-                        placeholder="Enter new password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         required
+                        autoComplete="new-password"
                     />
-                    <button type="submit">Reset</button>
-                    <button type="button" onClick={onClose}>Cancel</button>
+                    <div className="reset-buttons">
+                    <button type="submit" className="reset-submit-btn">Reset</button>
+                    <button type="button" button className="reset-back-btn"  onClick={onClose}>Cancel</button>
+                    </div>
                 </form>
             </div>
         </div>

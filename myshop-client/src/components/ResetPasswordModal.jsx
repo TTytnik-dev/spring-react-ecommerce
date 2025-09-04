@@ -41,7 +41,7 @@ function ResetPasswordModal({onClose,onBackToLogin}) {
                     <button className="reset-close-btn" onClick={onClose} aria-label="Close">✖</button>
                     <h2 className="reset-modal-title">Forgotten password</h2>
                 </div>
-                    <label>Please enter your email address</label>
+                    <label className="enter-label">Please enter your email address</label>
                 <form name="reset-password-form" onSubmit={handleSubmit}>
                     <label>Email</label>
                     <input type="email" required value={email}
