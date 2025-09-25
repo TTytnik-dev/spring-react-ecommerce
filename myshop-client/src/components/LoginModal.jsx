@@ -1,13 +1,55 @@
-import React from "react";
+import React, {useEffect, useState} from "react";
 import '../styles/LoginModal.css'
 
-function LoginModal({onClose,onForgotPassword,onRegister}) {
+function LoginModal({onClose, onForgotPassword, onRegister}) {
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+
+    useEffect(() => {
+        const onEsc = (e) => e.key === "Escape" && onClose();
+        document.addEventListener("keydown", onEsc);
+        return () => document.removeEventListener("keydown", onEsc);
+    }, [onClose]);
+
     const handleOverlayClick = (e) => {
 
         if (e.target === e.currentTarget) {
             onClose();
         }
     };
+
+    const handleLogin = async (e) => {
+        e.preventDefault();
+
+        try {
+            const responce = await fetch("http://localhost:8080/api/auth/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    email: email,
+                    password: password
+                })
+            });
+
+            if (responce.ok) {
+                const data = await responce.json();
+                localStorage.setItem("userEmail", data.email);
+                alert('Successfully logged in!');
+                setEmail("");
+                setPassword("");
+                onClose();
+            } else {
+                alert('Invalid credentials');
+            }
+        } catch (error) {
+            console.error("Error during login:", error);
+            alert("Server error");
+        }
+    };
+
+
     return (
 
         <div className="modal-overlay" onClick={handleOverlayClick}>
@@ -16,16 +58,21 @@ function LoginModal({onClose,onForgotPassword,onRegister}) {
                     <button className="close-btn" onClick={onClose} aria-label="Close">✖</button>
                     <h2 className="modal-title">Login</h2>
                 </div>
-                <form>
+                <form onSubmit={handleLogin}>
                     <label>Email Address</label>
-                    <input type="email" required/>
+                    <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="off"/>
 
                     <div className="password-label-row">
                         <label>Password</label>
                         <span className="forgot-password" onClick={onForgotPassword}> Forgot password?</span>
                     </div>
-                    <input type="password" required/>
-                    <button className="submit-btn" onClick={onClose}>Login</button>
+                    <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="new-password"/>
+                    <button
+                        type="submit"
+                        className="submit-btn"
+                    >
+                        Login
+                    </button>
                 </form>
                 <div className="register-message">
                     <div className="register-separator">
@@ -37,4 +84,5 @@ function LoginModal({onClose,onForgotPassword,onRegister}) {
         </div>
     );
 }
+
 export default LoginModal;
