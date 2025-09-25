@@ -26,8 +26,13 @@ function ResetPasswordModal({onClose,onBackToLogin}) {
                 body: JSON.stringify({ email }),
             });
             const text = await res.text();
-            alert(text);
-            onClose();
+
+            if (res.ok) {
+                alert(text);
+                onClose();
+            } else {
+                alert("Error: " + text);
+            }
         } catch (err) {
             console.error(err);
             alert("Ошибка отправки запроса");
