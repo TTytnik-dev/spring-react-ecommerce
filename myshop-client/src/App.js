@@ -1,71 +1,51 @@
-import React, {useEffect, useState} from "react";
+import React, {useState} from "react";
 import NavBar from "./components/NavBar";
-import {Home, Products, Blog, FAQ, Contacts, LawInfo, LoginModal, ResetPasswordModal, RegistrationModal, ResetPasswordForm} from './components/pages';
-
+import {Home, Products, Blog, FAQ, Contacts, LawInfo, LoginModal, ResetPasswordModal, RegistrationModal} from './components/pages';
+import { Routes, Route } from "react-router-dom";
 
 function App() {
-    const [view, setView] = useState('home');
+    const [showAuth, setShowAuth] = useState(false);
     const [authView, setAuthView] = useState("login");
-
-    const [tokenFromUrl, setTokenFromUrl] = useState(null);
-
-    useEffect(() => {
-        const params = new URLSearchParams(window.location.search);
-        const token = params.get("token");
-        if (token) {
-            setView("profile");
-            setAuthView("resetPassword");
-            setTokenFromUrl(token);
-        }
-    }, []);
-
     const handleCloseLogin = () => {
-        setView('home');
+        setShowAuth(false);
         setAuthView("login");
-        setTokenFromUrl(null);
     };
 
     return (
-        <div>
-            <NavBar onNavigate={setView}/>
 
-            {view === "products" && <Products/>}
-            {view === "home" && <Home/>}
-            {view === "LawInfo" && <LawInfo/>}
-            {view === "Contacts" && <Contacts/>}
-            {view === "FAQ" && <FAQ/>}
-            {view === "Blog" && <Blog/>}
-            {view === "profile" && authView === "login" && (
+        <div>
+            <NavBar onLogin={() => setShowAuth(true)} />
+
+                <Routes>
+
+                    <Route path="/" element={<Home />} />
+                    <Route path="/products" element={<Products />} />
+                    <Route path="/blog" element={<Blog />} />
+                    <Route path="/faq" element={<FAQ />} />
+                    <Route path="/contacts" element={<Contacts />} />
+                    <Route path="/lawinfo" element={<LawInfo />} />
+                </Routes>
+
+
+            {showAuth   && authView === "login" &&  (
                 <LoginModal
                     onClose={handleCloseLogin}
-                    onForgotPassword={() => setAuthView("resetEmail")}
+                    onForgotPassword={() => setAuthView("reset")}
                     onRegister={() => setAuthView("register")}
                 />
             )}
-
-            {view === "profile" && authView === "resetEmail" && (
+            {showAuth && authView === "reset" && (
                 <ResetPasswordModal
                     onClose={handleCloseLogin}
                     onBackToLogin={() => setAuthView("login")}
                 />
             )}
-
-            {view === "profile" && authView === "resetPassword" && tokenFromUrl && (
-                <ResetPasswordForm
-                    token={tokenFromUrl}
-                    onClose={handleCloseLogin}
-                />
-            )}
-
-            {view === "profile" && authView === "register" && (
+            {showAuth && authView === "register" && (
                 <RegistrationModal
                     onClose={handleCloseLogin}
                     onBackToLogin={() => setAuthView("login")}
                     />
             )}
-
-
-            {view === "cart" && 'XA'}
         </div>
     );
 }
