@@ -1,43 +1,28 @@
-import { useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import React from 'react';
+import {useNavigate, useSearchParams} from "react-router-dom";
+import ResetPasswordForm from '../components/ResetPasswordForm';
 
 function ResetPasswordPage() {
     const [params] = useSearchParams();
     const token = params.get("token");
-    const [password, setPassword] = useState("");
+    const  navigate = useNavigate();
 
-    const handleReset = async (e) => {
-        e.preventDefault();
-        try {
-            const response = await fetch("http://localhost:8080/api/auth/reset-password", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ token, newPassword: password }),
-            });
-            const data = await response.text();
-            alert(data);
-            if (response.ok) {
-                navigate("/login");
-            }
-        } catch (error) {
-            console.error(error);
-            alert("Error resetting password");
-        }
+    const handleClose = () => {
+
+        navigate('/');
     };
 
-    return (
-        <form onSubmit={handleReset}>
-            <h2>Reset Password</h2>
-            <input
-                type="password"
-                placeholder="Enter new password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-            />
-            <button type="submit">Reset</button>
-        </form>
-    );
+    if (!token) {
+        return (
+            <div style={{ padding: 30 }}>
+                <h3>Invalid or missing token</h3>
+                <p>The reset link is invalid or expired.</p>
+            </div>
+        );
+    }
+
+    return <ResetPasswordForm token={token} onClose={handleClose} />;
 }
 
 export default ResetPasswordPage;
+

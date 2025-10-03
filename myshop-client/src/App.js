@@ -1,7 +1,8 @@
 import React, {useState} from "react";
 import NavBar from "./components/NavBar";
-import {Home, Products, Blog, FAQ, Contacts, LawInfo, LoginModal, ResetPasswordModal, RegistrationModal} from './components/pages';
+import {Home, Products, Blog, FAQ, Contacts, LawInfo, LoginModal, ResetPasswordModal, RegistrationModal,ResetPasswordPage} from './components/pages';
 import { Routes, Route } from "react-router-dom";
+
 
 function App() {
     const [showAuth, setShowAuth] = useState(false);
@@ -24,6 +25,7 @@ function App() {
                     <Route path="/faq" element={<FAQ />} />
                     <Route path="/contacts" element={<Contacts />} />
                     <Route path="/lawinfo" element={<LawInfo />} />
+                    <Route path="/reset-password" element={<ResetPasswordPage />} />
                 </Routes>
 
 
