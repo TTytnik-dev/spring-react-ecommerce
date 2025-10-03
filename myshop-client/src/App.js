@@ -1,7 +1,7 @@
 import React, {useState} from "react";
 import NavBar from "./components/NavBar";
-import {Home, Products, Blog, FAQ, Contacts, LawInfo, LoginModal, ResetPasswordModal, RegistrationModal,ResetPasswordPage} from './components/pages';
-import { Routes, Route } from "react-router-dom";
+import {Home, Products, Blog, FAQ, Contacts, LawInfo, LoginModal, ResetPasswordModal, RegistrationModal,ResetPasswordPage,ResetPasswordForm} from './components/pages';
+import { Routes, Route, useLocation, useSearchParams, useNavigate } from "react-router-dom";
 
 
 function App() {
@@ -10,6 +10,15 @@ function App() {
     const handleCloseLogin = () => {
         setShowAuth(false);
         setAuthView("login");
+    };
+
+    const location = useLocation();
+    const [params] = useSearchParams();
+    const token = params.get("token");
+    const navigate = useNavigate();
+
+    const closeResetModal = () => {
+        navigate("/");
     };
 
     return (
@@ -25,7 +34,7 @@ function App() {
                     <Route path="/faq" element={<FAQ />} />
                     <Route path="/contacts" element={<Contacts />} />
                     <Route path="/lawinfo" element={<LawInfo />} />
-                    <Route path="/reset-password" element={<ResetPasswordPage />} />
+                    <Route path="/reset-password" element={<Home />} />
                 </Routes>
 
 
@@ -47,6 +56,9 @@ function App() {
                     onClose={handleCloseLogin}
                     onBackToLogin={() => setAuthView("login")}
                     />
+            )}
+            {location.pathname === "/reset-password" && token && (
+                <ResetPasswordForm token={token} onClose={closeResetModal} />
             )}
         </div>
     );
