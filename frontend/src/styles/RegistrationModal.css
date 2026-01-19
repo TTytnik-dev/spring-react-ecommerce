@@ -1,0 +1,83 @@
+.registration-overlay{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0,0,0,0.3);
+    z-index: 1050;
+}
+
+.registration-modal-header{
+    text-align: center;
+    position: relative;
+    padding-bottom: 70px;
+    height:  5px;
+}
+
+.registration-modal-title{
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    margin: 0;
+    transform: translate(-50%, -50%);
+}
+
+.registration-contents {
+    background: #FDF5E6;
+    padding: 20px;
+    border-radius: 8px;
+    min-width: 300px;
+    height: calc(100% - 80px);
+    width: 30%;
+}
+
+form[name="registration-password-form"] {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+form[name="registration-password-form"] {
+    padding: 8px;
+    font-size: 20px;
+}
+
+.registration-submit-btn,
+.registration-back-btn {
+    cursor: pointer;
+    height: 40px !important;
+    font-size: 18px;
+    border-radius: 6px;
+}
+
+.registration-submit-btn {
+    background-color: #00FF7F;
+}
+
+.registration-back-btn {
+    background-color: #ddd;
+}
+
+.close-btn:hover {
+    color: red;
+}
+
+.registration-contents label{
+    font-size: 20px;
+}
+
+.registration-buttons {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+form[name="registration-password-form"] input {
+    font-size: 20px;
+    padding: 6px 8px;
+}

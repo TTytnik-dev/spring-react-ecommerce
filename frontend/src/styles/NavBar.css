@@ -1,0 +1,74 @@
+.navbar {
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    box-sizing: border-box;
+    z-index: 1000;
+
+    background: none;
+    backdrop-filter: none;
+}
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 auto;
+    cursor: pointer;
+}
+
+.navbar-logo {
+    height: 44px;
+    display: block;
+}
+
+.navbar-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    white-space: nowrap;
+}
+
+.navbar-right {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-left: auto;
+    flex-wrap: nowrap;
+    padding-right: 6px;
+    white-space: nowrap;
+}
+
+.navbar-right > * {
+    flex-shrink: 0;
+}
+
+.navbar-right a,
+.navbar-right .login {
+    color: #fff;
+    text-decoration: none;
+    font-size: 17px;
+}
+
+.login {
+    margin-left: 50px;
+    cursor: pointer;
+    color: #fff;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+    .navbar-right { gap: 10px; font-size: 15px; }
+
+    .navbar-right a:nth-child(3),
+    .navbar-right a:nth-child(4) { display: none; }
+    .navbar-title { font-size: 18px; }
+}
