@@ -44,7 +44,7 @@ function RegistrationModal({onClose,onBackToLogin}) {
             });
 
             if (response.ok) {
-                toast.success("Welcome! Registration successful 🛡️");
+                toast.success("Welcome! Registration successful. Check your email 🛡️");
                 setEmail("");
                 setPassword("");
                 setConfirmPassword("");

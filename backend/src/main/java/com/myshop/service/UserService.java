@@ -29,8 +29,18 @@ public class UserService {
 
         String hashedPassword = encoder.encode(userDto.getPassword());
         User user = new User(userDto.getEmail(), hashedPassword, userDto.getPhoneNumber());
-        return userRepository.save(user);
+        User savedUser = userRepository.save(user);
+
+        if (savedUser != null) {
+            try {
+                emailService.sendWelcomeEmail(savedUser.getEmail());
+            } catch (Exception e) {
+                System.err.println("Error sending welcome email: " + e.getMessage());
+            }
         }
+
+        return savedUser;
+    }
 
     public User login(UserDto userDto) {
         Optional<User> userOpt = userRepository.findByEmail(userDto.getEmail());

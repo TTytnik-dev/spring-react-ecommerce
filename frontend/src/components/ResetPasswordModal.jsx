@@ -1,7 +1,6 @@
 import React from "react";
 import '../styles/ResetPasswordModal.css'
 import './LoginModal'
-import {LoginModal} from "./pages";
 import { useState, useEffect } from "react";
 import { toast } from 'react-toastify';
 
