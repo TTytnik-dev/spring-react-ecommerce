@@ -1,0 +1,209 @@
+.faq-page {
+    background-color: #0b0e14;
+    background-image: radial-gradient(circle at 50% 50%, #1a222f 0%, #0b0e14 100%);
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.faq-page::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+}
+
+.faq-wrapper {
+    display: flex;
+    width: 100%;
+    max-width: 1200px;
+    height: 80vh;
+    background: rgba(26, 34, 47, 0.7);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+}
+
+.faq-sidebar {
+    flex: 1;
+    background: linear-gradient(135deg, rgba(77, 171, 247, 0.1) 0%, transparent 100%);
+    padding: 60px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+.faq-hero-title {
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: #00ff84;
+    font-weight: bold;
+}
+
+.faq-hero-subtitle {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #cfd8dc;
+    margin-bottom: 40px;
+}
+
+.category-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    color: #4dabf7;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.category-dot {
+    width: 8px;
+    height: 8px;
+    background: #00ff84;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00ff84;
+}
+
+.faq-support-box {
+    margin-top: auto;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.faq-contact-btn {
+    width: 100%;
+    background: #00ff84;
+    color: #FFFFFF;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.faq-contact-btn:hover {
+    background: #00e676;
+    transform: translateY(-2px);
+}
+
+.faq-content {
+    flex: 1.2;
+    padding: 60px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.faq-content::-webkit-scrollbar {
+    width: 6px;
+}
+.faq-content::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.section-category-title {
+    font-size: 20px;
+    color: #4dabf7;
+    margin: 30px 0 15px;
+    font-weight: 600;
+}
+
+.section-category-title:first-child { margin-top: 0; }
+
+.faq-item {
+    background: rgba(44, 54, 70, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.faq-item:hover {
+    border-color: #4dabf7;
+    background: rgba(44, 54, 70, 0.8);
+}
+
+.faq-question {
+    padding: 18px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 500;
+    color: #fff;
+}
+
+.faq-icon {
+    color: #00ff84;
+    font-weight: bold;
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.4s ease;
+}
+
+.answer-inner {
+    padding: 0 25px 20px;
+    color: #cfd8dc;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.faq-item.active {
+    border-color: #00ff84;
+}
+
+.faq-item.active .faq-answer {
+    max-height: 500px;
+}
+
+
+@media (min-width: 1600px) {
+    .faq-wrapper {
+        max-width: 1500px;
+    }
+
+    .faq-sidebar, .faq-content {
+        padding: 100px;
+    }
+
+    .faq-hero-title { font-size: 46px; }
+    .faq-question { font-size: 22px; }
+    .answer-inner { font-size: 18px; }
+    .faq-hero-subtitle, .category-nav-item { font-size: 22px; }
+}
+
+
+@media (max-width: 900px) {
+    .faq-wrapper {
+        flex-direction: column;
+        max-width: 500px;
+        margin-top: 60px;
+    }
+    .faq-sidebar, .faq-content {
+        padding: 40px 30px;
+    }
+    .faq-sidebar {
+        flex: none;
+    }
+    .faq-content {
+        max-height: none;
+        overflow-y: visible;
+    }
+}

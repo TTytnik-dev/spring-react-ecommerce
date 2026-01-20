@@ -11,28 +11,33 @@
     z-index: 1050;
 }
 
-.registration-modal-header{
-    text-align: center;
+.registration-modal-header {
     position: relative;
-    padding-bottom: 70px;
-    height:  5px;
+
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
 }
 
-.registration-modal-title{
-    position: absolute;
-    left: 50%;
-    top: 50%;
+.registration-modal-title {
     margin: 0;
-    transform: translate(-50%, -50%);
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
 }
 
 .registration-contents {
     background: #FDF5E6;
     padding: 20px;
-    border-radius: 8px;
-    min-width: 300px;
-    height: calc(100% - 80px);
+    border-radius: 12px;
+    min-width: 350px;
     width: 30%;
+    height: auto;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
 }
 
 form[name="registration-password-form"] {
@@ -62,10 +67,28 @@ form[name="registration-password-form"] {
     background-color: #ddd;
 }
 
-.close-btn:hover {
-    color: red;
+.close-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #333;
+    z-index: 100;
+    padding: 10px;
+    line-height: 1;
+    transition: color 0.2s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
+.close-btn:hover {
+    color: red;
+    transform: scale(1.1);
+}
 .registration-contents label{
     font-size: 20px;
 }
