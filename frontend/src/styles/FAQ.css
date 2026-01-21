@@ -189,8 +189,25 @@
     .faq-hero-subtitle, .category-nav-item { font-size: 22px; }
 }
 
+.faq-page, .contacts-page {
+    height: 100vh;
+    overflow: hidden;
+}
 
 @media (max-width: 900px) {
+    .faq-page, .contacts-page {
+        height: auto;
+        overflow-y: auto;
+    }
+
+    .faq-wrapper, .contacts-wrapper {
+        height: auto;
+        overflow: visible;
+    }
+
+    .faq-content, .contacts-form-section {
+        overflow-y: visible;
+    }
     .faq-wrapper {
         flex-direction: column;
         max-width: 500px;
