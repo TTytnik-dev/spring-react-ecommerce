@@ -142,5 +142,26 @@
 }
 
 @media (max-width: 900px) {
-    .law-wrapper { flex-direction: column; height: auto; overflow-y: auto; }
+    .law-page {
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+        padding: 20px;
+        align-items: flex-start;
+    }
+
+    .law-wrapper {
+        height: auto;
+        flex-direction: column;
+        margin-top: 60px;
+    }
+
+    .law-sidebar {
+        padding: 30px 20px;
+    }
+
+    .law-content {
+        padding: 20px;
+        overflow-y: visible;
+    }
 }

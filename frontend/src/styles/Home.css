@@ -1,10 +1,9 @@
 .home {
     display: flex;
     flex-direction: column;
-    height: 100vh;
-    margin: 0;
-    font-family: Arial, sans-serif;
-    overflow: hidden;
+    min-height: 100vh;
+    height: auto;
+    overflow-y: auto;
 }
 
 .header-right .cart {
@@ -51,12 +50,9 @@
 .products {
     flex: 1;
     background: #C0C0C0;
-    padding: 15px 20px 20px 20px;
-    overflow-y: hidden;
-    width: 100%;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
+    padding: 20px;
+    overflow-y: visible;
+    height: auto;
 }
 .products h3 {
     margin-bottom: 20px;
@@ -111,4 +107,23 @@
     cursor: pointer;
     margin-top: 10px;
     border-radius: 4px;
+}
+
+@media (max-width: 768px) {
+    .product-grid {
+        flex-wrap: wrap;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .product-card {
+        max-width: 100%;
+        width: 100%;
+        height: auto;
+        margin-bottom: 20px;
+    }
+
+    .banner-img {
+        max-height: 40vh;
+    }
 }
