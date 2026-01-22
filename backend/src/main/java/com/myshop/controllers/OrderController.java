@@ -1,6 +1,9 @@
 package com.myshop.controller;
 
+import com.myshop.model.Order;
+import com.myshop.model.OrderItem;
 import com.myshop.model.Product;
+import com.myshop.repository.OrderRepository;
 import com.myshop.repository.ProductRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.mail.SimpleMailMessage;
@@ -18,7 +21,15 @@ public class OrderController {
     private ProductRepository productRepository;
 
     @Autowired
+    private OrderRepository orderRepository;
+
+    @Autowired
     private JavaMailSender mailSender;
+
+    @GetMapping("/user/{email}")
+    public List<Order> getUserOrders(@PathVariable String email) {
+        return orderRepository.findByUserEmailOrderByDateDesc(email);
+    }
 
     @PostMapping("/place")
     public String placeOrder(@RequestBody Map<String, Object> orderData) {
@@ -36,6 +47,11 @@ public class OrderController {
 
         List<Map<String, Object>> items = (List<Map<String, Object>>) orderData.get("items");
 
+        Order order = new Order();
+        order.setUserEmail(email);
+        order.setPhone(phone);
+        order.setAddress(fullAddress);
+
         double totalPrice = 0;
         StringBuilder emailText = new StringBuilder();
 
@@ -44,23 +60,35 @@ public class OrderController {
                 .append("\n\nPhone: ").append(phone)
                 .append("\n\nItems:\n");
 
-        for (Map<String, Object> item : items) {
-            Long productId = Long.valueOf((Integer) item.get("id"));
-            int quantity = (Integer) item.get("quantity");
+        for (Map<String, Object> itemData : items) {
+            Long productId = Long.valueOf((Integer) itemData.get("id"));
+            int quantity = (Integer) itemData.get("quantity");
+            String productName = (String) itemData.get("name");
+            Double productPrice = ((Number) itemData.get("price")).doubleValue();
+
+            OrderItem orderItem = new OrderItem();
+            orderItem.setProductName(productName);
+            orderItem.setPrice(productPrice);
+            orderItem.setQuantity(quantity);
+            order.addItem(orderItem);
 
             Product product = productRepository.findById(productId).orElse(null);
             if (product != null) {
                 product.setPurchaseCount(product.getPurchaseCount() + quantity);
                 productRepository.save(product);
-
-                double itemTotal = product.getPrice() * quantity;
-                totalPrice += itemTotal;
-
-                emailText.append("- ").append(product.getName())
-                        .append(" x").append(quantity)
-                        .append(" = $").append(itemTotal).append("\n");
             }
+
+            double itemTotal = productPrice * quantity;
+            totalPrice += itemTotal;
+
+            emailText.append("- ").append(productName)
+                    .append(" x").append(quantity)
+                    .append(" = $").append(itemTotal).append("\n");
         }
+
+        order.setTotalPrice(totalPrice);
+
+        orderRepository.save(order);
 
         emailText.append("\nTotal: $").append(totalPrice);
 
@@ -68,7 +96,7 @@ public class OrderController {
             SimpleMailMessage message = new SimpleMailMessage();
             message.setFrom("noreply@myshop.com");
             message.setTo(email);
-            message.setSubject("Order placed successfully!");
+            message.setSubject("Order placed successfully! #" + order.getId());
             message.setText(emailText.toString());
             mailSender.send(message);
         } catch (Exception e) {
