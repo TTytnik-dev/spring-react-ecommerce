@@ -35,6 +35,8 @@ public class AuthController {
             response.put("message", "User registered successfully");
             response.put("email", savedUser.getEmail());
             response.put("phone", savedUser.getPhoneNumber());
+            response.put("name", savedUser.getName());
+            response.put("role", savedUser.getRole());
             return ResponseEntity.ok(response);
         } else {
             response.put("status", "error");
@@ -50,8 +52,18 @@ public class AuthController {
         if (user != null) {
             response.put("status", "ok");
             response.put("message", "Login successful");
+
             response.put("email", user.getEmail());
             response.put("phone", user.getPhoneNumber());
+            response.put("name", user.getName());
+            response.put("role", user.getRole());
+
+            response.put("street", user.getStreet());
+            response.put("houseNumber", user.getHouseNumber());
+            response.put("city", user.getCity());
+            response.put("country", user.getCountry());
+            response.put("psc", user.getPsc());
+
             return ResponseEntity.ok(response);
         } else {
             response.put("status", "error");
@@ -59,35 +71,33 @@ public class AuthController {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
         }
     }
+
     @PostMapping("/forgot-password")
     public ResponseEntity<String> forgotPassword(@RequestBody Map<String, String> request) {
         String email = request.get("email");
-
         Optional<User> userOptional = userRepository.findByEmail(email);
-        if (userOptional.isEmpty()) {
-            return ResponseEntity.badRequest().body("User not found");
-        }
-
+        if (userOptional.isEmpty()) return ResponseEntity.badRequest().body("User not found");
         User user = userOptional.get();
         String resetToken = UUID.randomUUID().toString();
         userService.updateResetToken(user, resetToken);
-
         return ResponseEntity.ok("Reset token: " + resetToken);
     }
+
     @PostMapping("/reset-password")
     public ResponseEntity<String> resetPassword(@RequestBody Map<String, String> request) {
         String token = request.get("token");
         String newPassword = request.get("newPassword");
-
         boolean success = userService.resetPassword(token, newPassword);
-
-        Optional<User> userOptional = userRepository.findByResetToken(token);
-        if (!success) {
-            return ResponseEntity.badRequest().body("Invalid token");
-        }
-
+        if (!success) return ResponseEntity.badRequest().body("Invalid token");
         return ResponseEntity.ok("Password has been reset successfully");
     }
 
-
+    @PutMapping("/update")
+    public ResponseEntity<?> updateProfile(@RequestBody UserDto userDto) {
+        User updated = userService.updateUser(userDto.getEmail(), userDto);
+        if (updated != null) {
+            return ResponseEntity.ok(updated);
+        }
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("User not found");
+    }
 }

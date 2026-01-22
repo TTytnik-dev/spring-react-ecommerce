@@ -29,6 +29,8 @@ public class UserService {
 
         String hashedPassword = encoder.encode(userDto.getPassword());
         User user = new User(userDto.getEmail(), hashedPassword, userDto.getPhoneNumber());
+        user.setName(userDto.getName());
+        user.setRole("USER");
         User savedUser = userRepository.save(user);
 
         if (savedUser != null) {
@@ -74,6 +76,25 @@ public class UserService {
         return true;
     }
 
+    public User updateUser(String email, UserDto updateDto) {
+        Optional<User> userOpt = userRepository.findByEmail(email);
+
+        if (userOpt.isPresent()) {
+            User user = userOpt.get();
+
+            user.setName(updateDto.getName());
+            user.setPhoneNumber(updateDto.getPhoneNumber());
+
+            user.setStreet(updateDto.getStreet());
+            user.setHouseNumber(updateDto.getHouseNumber());
+            user.setCity(updateDto.getCity());
+            user.setCountry(updateDto.getCountry());
+            user.setPsc(updateDto.getPsc());
+
+            return userRepository.save(user);
+        }
+        return null;
+    }
 
     }
 

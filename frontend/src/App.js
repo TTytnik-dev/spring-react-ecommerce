@@ -2,9 +2,11 @@ import React, {useState} from "react";
 import NavBar from "./components/NavBar";
 import {Home, Products, Blog, FAQ, Contacts, LawInfo, LoginModal, ResetPasswordModal, RegistrationModal,ResetPasswordForm} from './components/pages';
 import { Routes, Route, useLocation, useSearchParams, useNavigate } from "react-router-dom";
+import { AuthProvider } from './context/AuthContext';
 
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import Profile from "./components/Profile";
 
 function App() {
     const [showAuth, setShowAuth] = useState(false);
@@ -24,12 +26,11 @@ function App() {
     };
 
     return (
-
-        <div>
+        <AuthProvider>
             <NavBar onLogin={() => setShowAuth(true)} />
-
+                <NavBar onLogin={() => setShowAuth(true)} />
                 <Routes>
-
+                    <Route path="/profile" element={<Profile />} />
                     <Route path="/" element={<Home />} />
                     <Route path="/products" element={<Products />} />
                     <Route path="/blog" element={<Blog />} />
@@ -38,7 +39,6 @@ function App() {
                     <Route path="/lawinfo" element={<LawInfo />} />
                     <Route path="/reset-password" element={<Home />} />
                 </Routes>
-
 
             {showAuth   && authView === "login" &&  (
                 <LoginModal
@@ -69,8 +69,9 @@ function App() {
                 theme="dark"
                 pauseOnFocusLoss={false}
             />
-        </div>
+        </AuthProvider>
     );
+
 }
 
 export default App;
