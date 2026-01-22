@@ -29,8 +29,20 @@ public class UserService {
 
         String hashedPassword = encoder.encode(userDto.getPassword());
         User user = new User(userDto.getEmail(), hashedPassword, userDto.getPhoneNumber());
-        return userRepository.save(user);
+        user.setName(userDto.getName());
+        user.setRole("USER");
+        User savedUser = userRepository.save(user);
+
+        if (savedUser != null) {
+            try {
+                emailService.sendWelcomeEmail(savedUser.getEmail());
+            } catch (Exception e) {
+                System.err.println("Error sending welcome email: " + e.getMessage());
+            }
         }
+
+        return savedUser;
+    }
 
     public User login(UserDto userDto) {
         Optional<User> userOpt = userRepository.findByEmail(userDto.getEmail());
@@ -64,6 +76,25 @@ public class UserService {
         return true;
     }
 
+    public User updateUser(String email, UserDto updateDto) {
+        Optional<User> userOpt = userRepository.findByEmail(email);
+
+        if (userOpt.isPresent()) {
+            User user = userOpt.get();
+
+            user.setName(updateDto.getName());
+            user.setPhoneNumber(updateDto.getPhoneNumber());
+
+            user.setStreet(updateDto.getStreet());
+            user.setHouseNumber(updateDto.getHouseNumber());
+            user.setCity(updateDto.getCity());
+            user.setCountry(updateDto.getCountry());
+            user.setPsc(updateDto.getPsc());
+
+            return userRepository.save(user);
+        }
+        return null;
+    }
 
     }
 

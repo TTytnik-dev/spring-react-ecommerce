@@ -1,0 +1,141 @@
+.registration-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(10px);
+    z-index: 1050;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.registration-contents {
+    background: rgba(26, 34, 47, 0.98);
+    backdrop-filter: blur(25px);
+    padding: 25px 40px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    max-height: 85vh;
+    overflow-y: auto;
+    color: white;
+    position: relative;
+    box-sizing: border-box;
+    -webkit-overflow-scrolling: touch;
+}
+
+.registration-modal-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.registration-modal-title {
+    color: #4dabf7;
+    font-size: 26px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.registration-contents label {
+    display: block;
+    font-size: 13px;
+    color: #cfd8dc;
+    margin-bottom: 5px;
+    text-align: left;
+}
+
+form[name="registration-password-form"] {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+form[name="registration-password-form"] input {
+    width: 100%;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 10px 15px;
+    color: white;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+}
+
+form[name="registration-password-form"] input:focus {
+    border-color: #00ff84;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.registration-buttons {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.registration-submit-btn {
+    background: #00ff84;
+    color: #FFFFFF;
+    font-weight: bold;
+    border: none;
+    height: 46px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.registration-submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 255, 132, 0.3);
+}
+
+.registration-back-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #cfd8dc;
+    height: 44px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.registration-back-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: #666;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.close-btn:hover {
+    color: #ff4d4d !important;
+    transform: rotate(90deg);
+}
+
+
+@media (max-width: 600px) {
+    .registration-overlay {
+        align-items: flex-start;
+        padding-top: 30px;
+    }
+    .registration-contents {
+        padding: 20px 25px;
+    }
+}
