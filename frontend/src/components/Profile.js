@@ -1,4 +1,4 @@
-import React, {useContext, useState, useRef, useEffect} from 'react';
+import React, { useContext, useState, useRef, useEffect } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
@@ -8,6 +8,8 @@ function Profile() {
     const { user, login, logout } = useContext(AuthContext);
     const navigate = useNavigate();
     const [isEditing, setIsEditing] = useState(false);
+
+    const [orders, setOrders] = useState([]);
 
     const accountRef = useRef(null);
     const shippingRef = useRef(null);
@@ -25,18 +27,27 @@ function Profile() {
     };
 
     const [formData, setFormData] = useState(initialData);
+
     useEffect(() => {
         if (user) {
             setFormData({
                 name: user.name || "",
                 phoneNumber: user.phone || user.phoneNumber || "",
-                email: user.email || "",
+                email: user.email || user.sub || "",
                 street: user.street || "",
                 houseNumber: user.houseNumber || "",
                 city: user.city || "",
                 country: user.country || "",
                 psc: user.psc || ""
             });
+
+            const userEmail = user.email || user.sub;
+            if (userEmail) {
+                fetch(`http://localhost:8080/api/orders/user/${userEmail}`)
+                    .then(res => res.json())
+                    .then(data => setOrders(data))
+                    .catch(err => console.error("Error loading orders:", err));
+            }
         }
     }, [user]);
 
@@ -89,6 +100,11 @@ function Profile() {
             console.error("Save error:", error);
             toast.error("Connection lost. Is the backend running?");
         }
+    };
+
+    const formatDate = (dateString) => {
+        if(!dateString) return "";
+        return new Date(dateString).toLocaleDateString() + " " + new Date(dateString).toLocaleTimeString();
     };
 
     return (
@@ -176,7 +192,42 @@ function Profile() {
 
                     <section ref={orderRef} className="orders-section">
                         <h2 className="section-title">Order History</h2>
-                        <div className="empty-state">No orders yet.</div>
+                        {orders.length === 0 ? (
+                            <div className="empty-state">No orders found.</div>
+                        ) : (
+                            <div className="orders-list">
+                                {orders.map(order => (
+                                    <div key={order.id} style={{
+                                        background: 'rgba(255,255,255,0.05)',
+                                        borderRadius: '10px',
+                                        padding: '15px',
+                                        marginBottom: '15px',
+                                        border: '1px solid #333',
+                                        color: 'white'
+                                    }}>
+                                        <div style={{display:'flex', justifyContent:'space-between', borderBottom:'1px solid #444', paddingBottom:'10px', marginBottom:'10px'}}>
+                                            <div>
+                                                <strong style={{color: '#00ff84'}}>Order #{order.id}</strong>
+                                                <div style={{fontSize: '12px', color: '#888'}}>{formatDate(order.date)}</div>
+                                            </div>
+                                            <div style={{textAlign: 'right'}}>
+                                                <div style={{fontWeight: 'bold', fontSize:'16px'}}>${order.totalPrice}</div>
+                                                <div style={{fontSize: '13px', color: '#00bfff'}}>{order.status}</div>
+                                            </div>
+                                        </div>
+
+                                        <div className="order-items">
+                                            {order.items.map((item, idx) => (
+                                                <div key={idx} style={{display:'flex', justifyContent:'space-between', fontSize:'14px', marginBottom:'5px'}}>
+                                                    <span>{item.productName} <span style={{color:'#888'}}>x{item.quantity}</span></span>
+                                                    <span>${item.price}</span>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
                     </section>
                 </div>
             </div>

@@ -2,14 +2,17 @@ package com.myshop;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.http.*;
-import com.myshop.MyShopApplication;
+import org.springframework.test.annotation.DirtiesContext;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.ANY)
+@DirtiesContext(classMode = DirtiesContext.ClassMode.BEFORE_EACH_TEST_METHOD)
 public class AuthIntegrationTests {
 
     @Autowired
@@ -17,13 +20,15 @@ public class AuthIntegrationTests {
 
     @Test
     void registrationAndLoginShouldWork() {
-        String registerPayload = """
+        String uniqueEmail = "test_" + System.currentTimeMillis() + "@example.com";
+
+        String registerPayload = String.format("""
             {
-                "email": "test@example.com",
+                "email": "%s",
                 "password": "secret123",
                 "phoneNumber": "1234567890"
             }
-            """;
+            """, uniqueEmail);
 
         ResponseEntity<String> registerResponse = restTemplate.postForEntity(
                 "/api/auth/register",
@@ -33,12 +38,12 @@ public class AuthIntegrationTests {
 
         assertThat(registerResponse.getStatusCode()).isEqualTo(HttpStatus.OK);
 
-        String loginPayload = """
+        String loginPayload = String.format("""
             {
-                "email": "test@example.com",
+                "email": "%s",
                 "password": "secret123"
             }
-            """;
+            """, uniqueEmail);
 
         ResponseEntity<String> loginResponse = restTemplate.postForEntity(
                 "/api/auth/login",
