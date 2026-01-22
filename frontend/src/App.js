@@ -3,7 +3,7 @@ import NavBar from "./components/NavBar";
 import {Home, Products, Blog, FAQ, Contacts, LawInfo, LoginModal, ResetPasswordModal, RegistrationModal,ResetPasswordForm} from './components/pages';
 import { Routes, Route, useLocation, useSearchParams, useNavigate } from "react-router-dom";
 import { AuthProvider } from './context/AuthContext';
-
+import Cart from './components/Cart';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Profile from "./components/Profile";
@@ -38,6 +38,7 @@ function App() {
                     <Route path="/contacts" element={<Contacts />} />
                     <Route path="/lawinfo" element={<LawInfo />} />
                     <Route path="/reset-password" element={<Home />} />
+                    <Route path="/cart" element={<Cart />} />
                 </Routes>
 
             {showAuth   && authView === "login" &&  (
