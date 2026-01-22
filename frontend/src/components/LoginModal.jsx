@@ -1,10 +1,12 @@
-import React, {useEffect, useState} from "react";
+import React, {useContext, useEffect, useState} from "react";
 import '../styles/LoginModal.css'
 import { toast } from 'react-toastify';
+import {AuthContext} from "../context/AuthContext";
 
 function LoginModal({onClose, onForgotPassword, onRegister}) {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const { login } = useContext(AuthContext);
 
     useEffect(() => {
         const onEsc = (e) => e.key === "Escape" && onClose();
@@ -41,7 +43,8 @@ function LoginModal({onClose, onForgotPassword, onRegister}) {
                     position: "top-center"
                 });
                 setEmail("");
-                setPassword("");
+                setPassword("")
+                login(data);
                 onClose();
             } else {
                 toast.error('Invalid email or password. Please try again.', {

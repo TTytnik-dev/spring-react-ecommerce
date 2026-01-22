@@ -1,9 +1,11 @@
 import '../styles/RegistrationModal.css'
-import React, {useEffect, useState} from "react";
+import React, {useContext, useEffect, useState} from "react";
 import { toast } from 'react-toastify';
+import {AuthContext} from "../context/AuthContext";
 
 
 function RegistrationModal({onClose,onBackToLogin}) {
+    const { login } = useContext(AuthContext);
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
@@ -49,6 +51,8 @@ function RegistrationModal({onClose,onBackToLogin}) {
                 setPassword("");
                 setConfirmPassword("");
                 setPhoneNumber("");
+                const data = await response.json();
+                login(data);
                 onClose();
             } else {
                 toast.error("Registration failed. Email might be taken.");
