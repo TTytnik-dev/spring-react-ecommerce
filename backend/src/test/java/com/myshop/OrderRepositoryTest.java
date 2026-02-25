@@ -1,6 +1,7 @@
 package com.myshop;
 
 import com.myshop.model.Order;
+import com.myshop.repository.OrderRepository;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
