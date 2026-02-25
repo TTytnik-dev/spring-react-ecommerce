@@ -1,34 +1,49 @@
-# MyShop - Semester Project
+Markdown
 
-## 1. Complex Business Operation (Checkout)
-The client application implements a complex business operation: **Order Checkout**. This process is initiated by the user in the frontend application and processed by the backend transactionally.
+# 🛡️ SafeGuard Store - Full-Stack E-Commerce Platform
 
-**Workflow:**
-1.  **Selection:** The user adds products to the cart and proceeds to checkout.
-2.  **Input:** The user fills in shipping details (address, contact info).
-3.  **Processing (Transactional):**
-    * The system validates the input data (DTO validation).
-    * The system iterates through order items.
-    * **Stock Update:** For each item, the system checks availability and decrements the `purchaseCount` (simulating stock reduction) in the `products` table.
-    * **Persistence:** The `Order` entity is saved, cascading to all `OrderItem` entities.
-    * **Calculation:** The total price is calculated on the server side to ensure security.
-4.  **Notification:** Upon successful commit, an asynchronous confirmation email is sent to the user using `JavaMailSender`.
+![Java](https://img.shields.io/badge/Java-17-orange)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.5-brightgreen)
+![React](https://img.shields.io/badge/React-18-blue)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15-blue)
 
-## 2. Data Model
-The application uses a relational database (PostgreSQL) with the following entities and relationships:
+A comprehensive, responsive full-stack e-commerce application designed for selling self-defense products. This project demonstrates a solid understanding of backend architecture, secure user authentication, transactional database operations, and modern frontend development.
 
-* **User**: Represents a registered customer.
-* **Product**: Represents items available for purchase.
-* **Order**: Represents a transaction.
-* **OrderItem**: Join entity resolving the relationship between Order and Product (with quantity and snapshot price).
-* **Review**: User feedback on products.
+## 📸 Screenshots
+![Homepage](docs/homepage.png)
+![Catalog](docs/catalog.png)
+![Checkout](docs/checkout.png)
+![Profile](docs/profile.png)
+## 🚀 Key Features
 
-### Relationships (ERD)
-* **User (1:N) Orders**: One user can place multiple orders.
-* **User (1:N) Reviews**: One user can write multiple reviews.
-* **Product (1:N) Reviews**: One product can have multiple reviews.
-* **Order (1:N) OrderItems**: An order consists of multiple items.
-* **Product (1:N) OrderItems**: A product can appear in multiple order items (M:N relationship between Order and Product resolved via OrderItem).
+* **Secure Authentication:** User registration and login using encrypted passwords (`BCrypt`), role-based access control (User/Admin), and a secure token-based password reset flow.
+* **Complex Checkout Logic:** Transactional (`@Transactional`) order processing that validates stock, creates point-in-time order snapshots (prices/items), and calculates totals server-side to prevent client-side manipulation.
+* **Asynchronous Notifications:** Background email processing (`@Async`) for registration welcomes and order confirmations using `JavaMailSender` (tested with MailHog).
+* **Product Management:** Full CRUD operations for products, including image uploads (stored locally with DB pathing) and automated "Top 3 Popular Products" calculation based on purchase history.
+* **Customer Reviews:** Users can leave ratings and reviews, which dynamically update the product's overall average rating.
+
+## 🛠️ Technology Stack
+
+**Backend:**
+* **Core:** Java 17, Spring Boot 3
+* **Data Access:** Spring Data JPA, Hibernate, PostgreSQL
+* **Security:** Spring Security, BCrypt
+* **Architecture:** 3-Tier (Controller, Service, Repository), DTO Pattern, REST API
+
+**Frontend:**
+* **Core:** React.js, React Router
+* **State Management:** React Context API (AuthContext, CartContext)
+* **Styling:** Custom CSS
+
+**Testing Strategy (Robust Coverage):**
+* **Unit Tests:** Business logic validation using `JUnit 5` and `Mockito`.
+* **Slice Tests:** API endpoint verification using `@WebMvcTest` and `MockMvc` (including CSRF configuration).
+* **Integration Tests:** Custom JPQL queries and database layer testing using `@DataJpaTest` with an in-memory `H2` database.
+* **E2E Tests:** Full context loading with `TestRestTemplate`.
+
+## 🏗️ Data Model & Architecture
+
+The application implements a relational database schema resolving Many-to-Many relationships (e.g., Orders to Products via OrderItems) to maintain historical price integrity.
 
 ```mermaid
 erDiagram
@@ -65,26 +80,41 @@ erDiagram
         Integer rating
         String text
     }
-```
 
-## 3. Complex Query (JPQL)
+⚙️ Local Setup Instructions
+Prerequisites
 
-To analyze user value, the application implements a custom JPQL query that goes beyond standard CRUD operations. It calculates the total amount of money spent by a specific user across all their orders.
+    Java 17+
 
-Location: src/main/java/com/myshop/repository/OrderRepository.java
+    Node.js & npm
 
-Implementation:
-Java
+    PostgreSQL (running on default port 5432)
 
-@Query("SELECT SUM(o.totalPrice) FROM Order o WHERE o.userEmail = :email")
-Double calculateTotalSpentByUser(@Param("email") String email);
+    Optional: MailHog (for testing email delivery on port 1025)
 
-## 4. Technology Stack
+1. Backend Setup
 
-    Backend: Java 17, Spring Boot (Web, Data JPA, Security, Mail), PostgreSQL, Gradle.
+    Create a PostgreSQL database named myshop.
 
-    Frontend: React.js.
+    Navigate to the backend directory: cd backend
 
-    Documentation: Swagger/OpenAPI (available at /swagger-ui.html).
+    Update database credentials in src/main/resources/application.properties:
+    Properties
 
-    Testing: JUnit 5, Mockito, Spring Boot Test (Unit, Integration, Slice tests).
+    spring.datasource.url=jdbc:postgresql://localhost:5432/myshop
+    spring.datasource.username=YOUR_USERNAME
+    spring.datasource.password=YOUR_PASSWORD
+
+    Run the application: ./gradlew bootRun
+
+    The API will be available at http://localhost:8080. (Swagger UI at /swagger-ui.html).
+
+2. Frontend Setup
+
+    Navigate to the frontend directory: cd frontend
+
+    Install dependencies: npm install
+
+    Start the React development server: npm start
+
+    The application will open in your browser at http://localhost:3000.
