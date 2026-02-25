@@ -1,8 +1,10 @@
-package com.myshop.service;
+package com.myshop;
 
 import com.myshop.dto.UserDto;
 import com.myshop.model.User;
 import com.myshop.repository.UserRepository;
+import com.myshop.service.EmailService;
+import com.myshop.service.UserService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -82,5 +84,32 @@ class UserServiceTest {
         testUserDto.setPassword("wrongPassword");
         User loggedInUser = userService.login(testUserDto);
         assertNull(loggedInUser);
+    }
+
+    @Test
+    void resetPassword_ShouldReturnTrueAndChangePassword_WhenTokenIsValid() {
+        String validToken = "abc-123-token";
+        String newPassword = "newSecretPassword";
+        testUser.setResetToken(validToken);
+
+        when(userRepository.findByResetToken(validToken)).thenReturn(Optional.of(testUser));
+        when(userRepository.save(any(User.class))).thenReturn(testUser);
+
+        boolean result = userService.resetPassword(validToken, newPassword);
+
+        assertTrue(result);
+        assertNull(testUser.getResetToken());
+        assertNotEquals("password123", testUser.getPassword());
+        verify(userRepository, times(1)).save(testUser);
+    }
+
+    @Test
+    void resetPassword_ShouldReturnFalse_WhenTokenIsInvalid() {
+        String invalidToken = "wrong-token";
+        when(userRepository.findByResetToken(invalidToken)).thenReturn(Optional.empty());
+
+        boolean result = userService.resetPassword(invalidToken, "newPassword");
+        assertFalse(result);
+        verify(userRepository, never()).save(any(User.class));
     }
 }
