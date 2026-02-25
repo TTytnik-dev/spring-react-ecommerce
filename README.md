@@ -47,74 +47,36 @@ The application implements a relational database schema resolving Many-to-Many r
 
 ```mermaid
 erDiagram
-    USERS ||--o{ ORDERS : places
-    USERS ||--o{ REVIEWS : writes
-    PRODUCTS ||--o{ REVIEWS : has
-    PRODUCTS ||--o{ ORDER_ITEMS : contains
-    ORDERS ||--o{ ORDER_ITEMS : includes
+    USERS ||--o{ ORDERS : "places"
+    USERS ||--o{ REVIEWS : "writes"
+    PRODUCTS ||--o{ REVIEWS : "has"
+    PRODUCTS ||--o{ ORDER_ITEMS : "contains"
+    ORDERS ||--o{ ORDER_ITEMS : "includes"
 
     USERS {
-        Long id
-        String email
-        String role
+        int id
+        string email
+        string role
     }
     PRODUCTS {
-        Long id
-        String name
-        Double price
-        Integer purchaseCount
+        int id
+        string name
+        float price
+        int purchaseCount
     }
     ORDERS {
-        Long id
-        Double totalPrice
-        String status
-        LocalDateTime date
+        int id
+        float totalPrice
+        string status
+        string created_at
     }
     ORDER_ITEMS {
-        Long id
-        Integer quantity
-        Double price
+        int id
+        int quantity
+        float price
     }
     REVIEWS {
-        Long id
-        Integer rating
-        String text
+        int id
+        int rating
+        string text
     }
-
-⚙️ Local Setup Instructions
-Prerequisites
-
-    Java 17+
-
-    Node.js & npm
-
-    PostgreSQL (running on default port 5432)
-
-    Optional: MailHog (for testing email delivery on port 1025)
-
-1. Backend Setup
-
-    Create a PostgreSQL database named myshop.
-
-    Navigate to the backend directory: cd backend
-
-    Update database credentials in src/main/resources/application.properties:
-    Properties
-
-    spring.datasource.url=jdbc:postgresql://localhost:5432/myshop
-    spring.datasource.username=YOUR_USERNAME
-    spring.datasource.password=YOUR_PASSWORD
-
-    Run the application: ./gradlew bootRun
-
-    The API will be available at http://localhost:8080. (Swagger UI at /swagger-ui.html).
-
-2. Frontend Setup
-
-    Navigate to the frontend directory: cd frontend
-
-    Install dependencies: npm install
-
-    Start the React development server: npm start
-
-    The application will open in your browser at http://localhost:3000.
