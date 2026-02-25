@@ -1,4 +1,4 @@
-package com.myshop.repository;
+package com.myshop;
 
 import com.myshop.model.Order;
 import org.junit.jupiter.api.Assertions;

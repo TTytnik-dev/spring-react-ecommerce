@@ -1,4 +1,4 @@
-package com.myshop.service;
+package com.myshop;
 
 import com.myshop.dto.OrderRequestDto;
 import com.myshop.model.Order;

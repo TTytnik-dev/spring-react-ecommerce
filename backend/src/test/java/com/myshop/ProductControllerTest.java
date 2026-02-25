@@ -1,4 +1,4 @@
-package com.myshop.controller;
+package com.myshop;
 import org.junit.jupiter.api.Test;
 import com.myshop.controllers.ProductController;
 import com.myshop.model.Product;
